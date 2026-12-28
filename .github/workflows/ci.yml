@@ -1,0 +1,58 @@
+name: DevOps CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  java-junit:
+    name: Java JUnit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run JUnit tests
+        working-directory: java-junit-demo
+        run: mvn -B test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-surefire-reports
+          path: java-junit-demo/target/surefire-reports
+          if-no-files-found: ignore
+
+  cpp-gtest:
+    name: C++ GTest Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install GTest and CMake
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libgtest-dev
+
+      - name: Configure and build
+        working-directory: cpp-gtest-demo
+        run: |
+          cmake -S . -B build
+          cmake --build build -j"$(nproc)"
+
+      - name: Run GTest
+        working-directory: cpp-gtest-demo
+        run: ctest --test-dir build --output-on-failure
