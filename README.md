@@ -1,7 +1,5 @@
 # DevOps 实操考试项目
 
-这是《DevOps 原理与实践》期末实操演示项目，包含 Java JUnit、C++ GTest、GitHub Actions、GitLab CI、Jenkinsfile、Docker 与 CentOS 安装脚本。
-
 ## 快速开始
 
 ```bash
@@ -33,6 +31,4 @@ git remote add origin <你的GitHub或GitLab仓库地址>
 git push -u origin main
 ```
 
-完整八道题操作步骤、截图位置和注意事项见：
 
-- [考试操作答案与提交说明.md](./考试操作答案与提交说明.md)
